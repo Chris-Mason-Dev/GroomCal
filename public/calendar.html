@@ -72,7 +72,10 @@
 
           <div class="form-group">
             <label for="f_client">Client</label>
-            <select id="f_client" required></select>
+            <div style="display:flex; gap:8px;">
+              <select id="f_client" required style="flex:1;"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="newClientBtn">+ New Client</button>
+            </div>
           </div>
 
           <div class="form-group">
@@ -135,6 +138,56 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close="formModal">Cancel</button>
           <button type="submit" class="btn btn-primary" id="formSaveBtn">Save Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick add client, opened from the appointment form -->
+  <div class="modal-overlay hidden" id="quickClientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>New Client</h2>
+        <button type="button" class="close-btn" id="quickClientCloseBtn">&times;</button>
+      </div>
+      <form id="quickClientForm">
+        <div class="modal-body">
+          <div class="form-error-banner" id="quickClientError"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qc_firstName">First name</label>
+              <input type="text" id="qc_firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="qc_lastName">Last name</label>
+              <input type="text" id="qc_lastName" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qc_phone">Phone</label>
+              <input type="tel" id="qc_phone">
+            </div>
+            <div class="form-group">
+              <label for="qc_email">Email</label>
+              <input type="email" id="qc_email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qc_petName">Pet name</label>
+              <input type="text" id="qc_petName" placeholder="Optional">
+            </div>
+            <div class="form-group">
+              <label for="qc_petBreed">Pet breed</label>
+              <input type="text" id="qc_petBreed" placeholder="Optional">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="quickClientCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="quickClientSaveBtn">Save Client</button>
         </div>
       </form>
     </div>

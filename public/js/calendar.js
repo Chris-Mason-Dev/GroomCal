@@ -16,6 +16,7 @@ async function init() {
   renderGroomerFilters();
   populateClientSelect();
   populateGroomerSelect();
+  document.getElementById('f_client').addEventListener('change', (e) => populatePetSelect(Number(e.target.value)));
 
   calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
     initialView: 'timeGridWeek',
@@ -174,7 +175,6 @@ function populateClientSelect() {
   select.innerHTML = clients
     .map((c) => `<option value="${c.id}">${escapeHtml(c.last_name)}, ${escapeHtml(c.first_name)}</option>`)
     .join('');
-  select.addEventListener('change', () => populatePetSelect(Number(select.value)));
 }
 
 function populatePetSelect(clientId, selectedPetId) {
@@ -277,6 +277,57 @@ function wireModals() {
     hideModal('detailModal');
     calendar.refetchEvents();
   });
+
+  document.getElementById('newClientBtn').addEventListener('click', openQuickClientModal);
+  document.getElementById('quickClientForm').addEventListener('submit', saveQuickClientHandler);
+  document.getElementById('quickClientCancelBtn').addEventListener('click', closeQuickClientModal);
+  document.getElementById('quickClientCloseBtn').addEventListener('click', closeQuickClientModal);
+}
+
+/* ---------------- Quick add client (from the appointment form) ---------------- */
+
+function openQuickClientModal() {
+  document.getElementById('quickClientForm').reset();
+  document.getElementById('quickClientError').style.display = 'none';
+  hideModal('formModal');
+  showModal('quickClientModal');
+}
+
+function closeQuickClientModal() {
+  hideModal('quickClientModal');
+  showModal('formModal');
+}
+
+async function saveQuickClientHandler(e) {
+  e.preventDefault();
+  const errorBanner = document.getElementById('quickClientError');
+  errorBanner.style.display = 'none';
+
+  const firstName = document.getElementById('qc_firstName').value.trim();
+  const lastName = document.getElementById('qc_lastName').value.trim();
+  const phone = document.getElementById('qc_phone').value.trim();
+  const email = document.getElementById('qc_email').value.trim();
+  const petName = document.getElementById('qc_petName').value.trim();
+  const petBreed = document.getElementById('qc_petBreed').value.trim();
+
+  const saveBtn = document.getElementById('quickClientSaveBtn');
+  saveBtn.disabled = true;
+  try {
+    const client = await Api.createClient({ firstName, lastName, phone, email });
+    const pet = petName ? await Api.createPet(client.id, { name: petName, breed: petBreed }) : null;
+
+    clients.push({ ...client, pets: pet ? [pet] : [] });
+    populateClientSelect();
+    document.getElementById('f_client').value = String(client.id);
+    populatePetSelect(client.id, pet ? pet.id : null);
+
+    closeQuickClientModal();
+  } catch (err) {
+    errorBanner.textContent = err.message;
+    errorBanner.style.display = 'block';
+  } finally {
+    saveBtn.disabled = false;
+  }
 }
 
 function showModal(id) {
