@@ -106,9 +106,10 @@ function apptToEvent(a) {
   const color = a.groomer_color || DEFAULT_COLOR;
   const clientName = `${a.first_name || ''} ${a.last_name || ''}`.trim();
   const titleParts = [a.pet_name, a.service].filter(Boolean);
+  const title = (a.status === 'requested' ? '⏳ ' : '') + (titleParts.join(' · ') || clientName);
   return {
     id: String(a.id),
-    title: titleParts.join(' · ') || clientName,
+    title,
     start: `${a.appointment_date}T${a.start_time}`,
     end: addMinutes(`${a.appointment_date}T${a.start_time}`, a.duration_minutes),
     backgroundColor: a.status === 'cancelled' ? '#9aa3b2' : color,

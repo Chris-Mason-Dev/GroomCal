@@ -1,19 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>GroomCal</title>
-  <script src="/js/api.js"></script>
-  <script>
-    (async function () {
-      try {
-        await Api.me();
-        window.location.replace('/calendar.html');
-      } catch (_) {
-        window.location.replace('/login.html');
-      }
-    })();
-  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doodles All Day | Dog Grooming</title>
+<meta name="description" content="Doodles All Day is a full-service dog grooming shop — baths, haircuts, nail trims, and spa days for your best friend. Book an appointment online." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐩</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/site.css" />
 </head>
-<body></body>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar container">
+    <a href="index.html" class="brand"><span class="brand-mark">DD</span> Doodles All Day</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#groomers">Our Groomers</a></li>
+      <li><a href="book.html" class="nav-cta">Book Appointment</a></li>
+      <li><a href="login.html" class="nav-login">GroomCal Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow" style="color:#5eead4;">Pampering pups, every single day</p>
+        <h1>Doodles All Day</h1>
+        <p class="lead text-white">A full-service dog grooming shop offering gentle baths, breed-specific haircuts, and spa treatments — because every dog deserves to feel their best.</p>
+        <div class="hero-actions">
+          <a href="book.html" class="btn btn-primary-reverse">Book an Appointment</a>
+          <a href="index.html#services" class="btn btn-outline-light">View Services</a>
+        </div>
+      </div>
+      <div class="hero-art">🐩</div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why pet parents choose us</p>
+        <h2>Grooming, the Doodles All Day way</h2>
+        <p>Patient hands, premium products, and a calm environment — every single visit.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">💛</div>
+          <h3>Gentle, Patient Care</h3>
+          <p>Our groomers specialize in working with nervous, senior, and first-time dogs at their own pace.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✂️</div>
+          <h3>Breed-Specific Styling</h3>
+          <p>From doodle trims to double-coat de-shedding, we tailor every cut to your dog's breed and coat type.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌿</div>
+          <h3>Natural Products</h3>
+          <p>We use sulfate-free, hypoallergenic shampoos that are gentle on skin and safe for sensitive pups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Popular services</p>
+        <h2>A groom for every good boy and girl</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Bath &amp; Brush</h3>
+          <p>Shampoo, conditioner, blow-dry, and a full brush-out.</p>
+        </div>
+        <div class="card">
+          <h3>Full Groom</h3>
+          <p>Bath, haircut, nail trim, ear cleaning, and finishing spritz.</p>
+        </div>
+        <div class="card">
+          <h3>Puppy Intro Groom</h3>
+          <p>A gentle first visit to get your puppy comfortable with grooming.</p>
+        </div>
+        <div class="card">
+          <h3>Nail Trim</h3>
+          <p>A quick, stress-free trim and file.</p>
+        </div>
+        <div class="card">
+          <h3>De-Shedding Treatment</h3>
+          <p>Deep de-shed for double coats to cut down on loose fur at home.</p>
+        </div>
+        <div class="card">
+          <h3>Teeth Brushing Add-On</h3>
+          <p>A quick brush-up, added to any grooming service.</p>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:32px;">
+        <a href="book.html" class="btn btn-primary">Book an Appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="groomers">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Meet the team</p>
+        <h2>Your dog's groomers</h2>
+        <p>Pick a favorite when you book, or let us match you with the first available time.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card groomer-card">
+          <div class="groomer-avatar" style="background:#0d9488;">A</div>
+          <h3>Angie</h3>
+          <p>Loves working with nervous first-timers and anything in need of a creative trim.</p>
+        </div>
+        <div class="card groomer-card">
+          <div class="groomer-avatar" style="background:#64748b;">B</div>
+          <h3>Bethany</h3>
+          <p>Our de-shedding and double-coat specialist, gentle with seniors and big dogs alike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container text-center">
+      <h2>Ready to book your pup's next spa day?</h2>
+      <p style="max-width:50ch;margin:0 auto 24px;">Appointments are quick to request and our team will confirm your time slot shortly after.</p>
+      <a href="book.html" class="btn btn-primary">Book an Appointment</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">DD</span> Doodles All Day</div>
+        <p>Your neighborhood dog grooming shop, dedicated to happy pups and relaxed pet parents.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#groomers">Our Groomers</a>
+        <a href="book.html">Book Appointment</a>
+      </div>
+      <div>
+        <h4>Staff</h4>
+        <a href="login.html" class="footer-admin-link">GroomCal Login</a>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p style="margin:0;color:#9aa3b2;">Call or book online<br/>to schedule your visit.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> Doodles All Day. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
 </html>

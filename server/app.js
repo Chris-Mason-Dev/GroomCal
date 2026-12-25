@@ -4,6 +4,7 @@ const cookieParser = require('cookie-parser');
 const { ensureReady } = require('./db');
 const authRouter = require('./routes/auth');
 const apiRouter = require('./routes/api');
+const publicRouter = require('./routes/public');
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use(async (req, res, next) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/public', publicRouter);
 app.use('/api', apiRouter);
 
 // Scoped to /api so it doesn't swallow static file requests - the local
